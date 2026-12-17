@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FFCARDING STORE | Diamond Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090d;--panel:#14141c;--gold:#ffc451;--orange:#ff702e;--muted:#9999a8;--line:#302b30;--green:#31d99a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 15%,#ff6b2414,transparent 35%),radial-gradient(ellipse at 90% 45%,#ffc4510b,transparent 35%)}
+header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#0d0c12ed;border-bottom:1px solid #392a22;position:sticky;top:0;z-index:20;backdrop-filter:blur(18px)}
+.logo{font:900 19px Orbitron,sans-serif;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.logo-mark{display:inline-grid;place-items:center;width:36px;height:36px;background:linear-gradient(140deg,#ffe18a,#ff6a24);color:#1b1009;border-radius:10px;margin-right:8px}
+nav{display:flex;gap:25px}
+nav a{font-size:11px;color:#b9b3bc;text-decoration:none;letter-spacing:1px}
+.header-right{display:flex;align-items:center;gap:12px}
+.live{font-size:10px;color:var(--green)}
+.account{background:#211b20;border:1px solid #49352c;color:white;padding:10px 14px;border-radius:8px}
+.container{width:min(1180px,92%);margin:auto}
+.hero{margin-top:24px;min-height:380px;border-radius:22px;overflow:hidden;position:relative;display:flex;align-items:center;padding:45px;border:1px solid #66432b;background:linear-gradient(90deg,#100d0cf5 0%,#17100ce8 48%,#130c0a55 100%),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600') center/cover}
+.hero-content{position:relative;z-index:2;max-width:610px}
+.eyebrow{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:3px}
+.hero h1{font:900 clamp(34px,5vw,61px)/1.15 Orbitron,sans-serif;margin:20px 0 15px}
+.hero h1 span{background:linear-gradient(90deg,#fff0b5,#ffc451,#ff642e);-webkit-background-clip:text;color:transparent}
+.hero p{font-size:13px;line-height:1.9;color:#c5b9b2;max-width:480px}
+.primary{border:0;padding:15px 22px;border-radius:8px;background:linear-gradient(110deg,#ffe08a,#ff982d,#ff672b);color:#241307;font-weight:900;font-size:11px;letter-spacing:1px}
+.hero-art{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:min(35%,340px);height:270px;display:grid;place-items:center}
+.hero-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 30px #ff9b3855);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:17px 0 35px}
+.stat{padding:17px 19px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(130deg,#1b171b,#111118)}
+.stat b{font:800 20px Orbitron;color:var(--gold)}
+.stat p{margin:7px 0 0;color:var(--muted);font-size:9px;letter-spacing:1.5px}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:35px 0 16px}
+.section-top h2{font:800 19px Orbitron;margin:0}
+.section-top p{font-size:11px;color:var(--muted);margin:8px 0 0}
+.game{display:flex;align-items:center;gap:15px;padding:15px 18px;border:1px solid #55402b;border-radius:14px;background:linear-gradient(100deg,#2b1d16,#17151b)}
+.game img{width:65px;height:65px;object-fit:contain;background:#0c0c12;border-radius:10px;padding:5px}
+.game h3{font-size:13px;margin:0 0 7px}
+.game small{font-size:10px;color:var(--muted)}
+.available{margin-left:auto;color:var(--green);font-size:9px;font-weight:900}
+.toolbar{display:flex;gap:10px;margin-bottom:14px}
+.search{flex:1;min-width:0;background:#14131b;color:white;border:1px solid var(--line);border-radius:9px;padding:13px;outline:none}
+.count{padding:13px;background:#17151d;border:1px solid var(--line);border-radius:9px;font-size:10px;color:var(--muted);white-space:nowrap}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pack{min-width:0;position:relative;overflow:hidden;text-align:left;padding:12px;border-radius:13px;color:white;border:1px solid #332c32;background:linear-gradient(145deg,#211c22,#12121a);transition:.22s}
+.pack:hover{transform:translateY(-4px);border-color:#a36b35}
+.pack.active{border:1px solid var(--gold);background:linear-gradient(145deg,#3a281b,#1b1720);box-shadow:0 0 0 1px #ffc45135,0 8px 25px #ff8d2315}
+.pack img{width:100%;height:80px;object-fit:contain;background:radial-gradient(circle,#49301c,#17131a);border-radius:9px;margin-bottom:10px;padding:5px}
+.pack-name{font-weight:900;font-size:14px}
+.pack-price{font:800 16px Orbitron;color:var(--gold);margin-top:9px}
+.pack-caption{color:#9994a1;font-size:8px;letter-spacing:1px;margin-top:6px}
+.popular{position:absolute;right:0;top:0;background:linear-gradient(90deg,#ffe28b,#ff9e31);color:#211207;padding:5px 7px;border-radius:0 11px 0 8px;font-size:8px;font-weight:900;z-index:2}
+.buy-btn{width:100%;margin-top:13px;padding:12px;border:0;border-radius:8px;background:linear-gradient(110deg,#ffe08a,#ff982d,#ff672b);color:#241307;font-weight:900;font-size:11px;letter-spacing:1px}
+.buy-btn:hover{filter:brightness(1.15)}
+.payment{display:none;max-width:620px;margin:35px auto;padding:22px;text-align:center;background:linear-gradient(150deg,#1d1a20,#111119);border:1px solid #44332d;border-radius:15px}
+.payment h2,.modal-panel h2{font:800 20px Orbitron;color:var(--gold)}
+.qr{width:210px;height:210px;object-fit:contain;background:white;padding:8px;border-radius:12px;margin:18px auto;display:block}
+.pay-options{display:flex;gap:10px;max-width:420px;margin:15px auto}
+.pay-options button{flex:1;padding:13px;border-radius:8px;background:#211d26;border:1px solid var(--line);color:white;font-size:10px;font-weight:900}
+.pay-options button.active{background:var(--gold);color:#211207}
+.upi-box{display:none;background:#0c0c13;border:1px solid var(--line);border-radius:12px;padding:17px;max-width:420px;margin:15px auto}
+.upi-box h3{color:var(--gold);overflow-wrap:anywhere}
+.timer{max-width:420px;margin:18px auto;background:#0c0c13;padding:14px;display:flex;justify-content:space-between;border-radius:9px;font-size:11px}
+.timer strong{color:var(--gold);font:800 17px Orbitron}
+.whatsapp{width:100%;max-width:420px;padding:15px;border:0;border-radius:9px;background:linear-gradient(90deg,#19b975,#0e995e);color:white;font-size:11px;font-weight:900}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal-panel{width:100%;max-width:390px;background:linear-gradient(150deg,#24202a,#111119);border:1px solid #a36b35;border-radius:17px;padding:24px;text-align:center;box-shadow:0 20px 70px #000b}
+.field{width:100%;padding:14px;background:#0c0c13;border:1px solid #51404a;border-radius:8px;color:white;outline:none;margin:12px 0}
+.field:focus{border-color:var(--gold)}
+.modal-btn{width:100%;padding:14px;border:0;border-radius:8px;background:linear-gradient(110deg,#ffe08a,#ff982d,#ff672b);font-weight:900;color:#241307;margin-top:8px}
+.cancel{background:#37313b;color:white}
+.hint{font-size:10px;color:var(--muted);line-height:1.7}
+footer{margin-top:40px;padding:30px 15px;text-align:center;background:#0d0c12;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:2}
+footer b{font:800 15px Orbitron;color:var(--gold)}
+.toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#29232c;padding:13px 18px;border:1px solid #51404a;border-radius:9px;z-index:150;font-size:11px}
+@media(max-width:850px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ header{height:62px;padding:0 4%}nav{display:none}.logo{font-size:16px}.live{display:none}
+ .hero{padding:27px 22px;min-height:350px;align-items:flex-start}.hero-content{max-width:100%}.hero h1{font-size:31px}
+ .hero-art{width:145px;height:145px;right:5px;bottom:0;top:auto;transform:none;opacity:.7}
+ .hero p{max-width:85%}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:15px}.stat p{font-size:8px}
+ .packs{grid-template-columns:repeat(2,minmax(0,1fr))}.pack img{height:72px}
+ .section-top h2{font-size:15px}.game img{width:55px;height:55px}.game h3{font-size:10px}.available{font-size:8px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><span class="logo-mark">FF</span>FF<span>CARDING</span></div>
+ <nav><a href="#home">HOME</a><a href="#store">DIAMONDS</a><a href="#payment">PAYMENT</a></nav>
+ <div class="header-right"><span class="live">● ONLINE</span><button class="account" onclick="notify('Welcome to FFCARDING STORE')">ACCOUNT</button></div>
+</header>
+
+<main class="container">
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">✦ THE DIAMOND UNIVERSE ✦</div>
+  <h1>ENTER THE<br><span>FIRE ZONE.</span></h1>
+  <p>Upgrade your Free Fire experience. Choose your Diamond package, enter your Player ID and place your order in seconds.</p>
+  <button class="primary" onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})">EXPLORE DIAMONDS ↗️</button>
+ </div>
+ <div class="hero-art"><img src="https://i.ibb.co/vvC9TKfQ/IMG-4899.png" alt="Free Fire Diamonds"></div>
+</section>
+
+<div class="stats">
+ <div class="stat"><b>25+</b><p>DIAMOND PACKAGES</p></div>
+ <div class="stat"><b>24/7</b><p>ORDER SUPPORT</p></div>
+ <div class="stat"><b>UPI</b><p>PAYMENT OPTIONS</p></div>
+</div>
+
+<div class="section-top"><div><h2>SELECT YOUR GAME</h2><p>Choose your gaming destination</p></div><span class="eyebrow">01 / GAME</span></div>
+<div class="game">
+ <img src="https://i.ibb.co/vvC9TKfQ/IMG-4899.png" alt="Free Fire">
+ <div><h3>GARENA FREE FIRE</h3><small>DIAMOND TOP-UP • INDIA</small></div>
+ <div class="available">● AVAILABLE</div>
+</div>
+
+<section id="store">
+ <div class="section-top"><div><h2>DIAMOND VAULT</h2><p>Pick your package and power up</p></div><span class="eyebrow">02 / STORE</span></div>
+ <div class="toolbar">
+  <input id="search" class="search" placeholder="⌕ Search Diamonds or price..." oninput="filterPacks()">
+  <div id="count" class="count">25 PACKS</div>
+ </div>
+ <div class="packs" id="packGrid"></div>
+ <div id="noResults" style="display:none;text-align:center;padding:25px;color:#aaa">No packages found.</div>
+</section>
+
+<section class="payment" id="payment">
+ <div class="eyebrow">05 / SECURE CHECKOUT</div>
+ <h2>COMPLETE YOUR PAYMENT</h2>
+ <p id="paymentSummary" class="hint"></p>
+ <div id="qrBox"><img class="qr" src="https://i.ibb.co/Nd9pjcrC/IMG-4694.jpg" alt="Payment QR Code"></div>
+ <div id="upiBox" class="upi-box">
+  <p class="hint">PAY USING UPI ID</p><h3 id="upiText">9376787976@ybl</h3>
+  <button class="account" onclick="copyUPI()">COPY UPI ID</button>
+ </div>
+ <div class="pay-options">
+  <button id="qrBtn" class="active" onclick="choose('qr')">SCAN QR CODE</button>
+  <button id="upiBtn" onclick="choose('upi')">UPI ID / APP</button>
+ </div>
+ <div class="timer"><span>PAYMENT SESSION</span><strong id="timer">10:00</strong></div>
+ <button class="whatsapp" onclick="sendOrder()">✆ SUBMIT ORDER ON WHATSAPP</button>
+ <p class="hint">Your order details will be filled in WhatsApp. Payment must be verified separately.</p>
+</section>
+</main>
+
+<footer><b>FFCARDING STORE</b><br>THE DIAMOND UNIVERSE • FREE FIRE TOP-UP<br>Independent demo storefront. Not affiliated with Garena.<br>Prices and Diamond quantities are sample store listings. Verify before sale.</footer>
+
+<!-- UID POPUP -->
+<div class="modal" id="uidModal">
+ <div class="modal-panel">
+  <div class="eyebrow">PLAYER VERIFICATION</div>
+  <h2>ENTER YOUR UID</h2>
+  <p id="uidPackage" class="hint"></p>
+  <input id="playerId" class="field" type="text" inputmode="numeric" maxlength="20" placeholder="Enter Free Fire Player ID">
+  <button class="modal-btn" onclick="continueToPayment()">CONTINUE →</button>
+  <button class="modal-btn cancel" onclick="closeUID()">CANCEL</button>
+  <p class="hint">Please check your Player ID carefully before continuing.</p>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const whatsappNumber="919587220780";
+const upiID="9376787976@ybl";
+const diamondImage="https://i.ibb.co/vvC9TKfQ/IMG-4899.png";
+
+const packs=[
+{diamonds:13000,price:1500},{diamonds:14500,price:2000},
+{diamonds:16000,price:2500},{diamonds:17500,price:3000},
+{diamonds:19000,price:3500},{diamonds:20500,price:4000},
+{diamonds:22000,price:4500},{diamonds:23500,price:5000},
+{diamonds:25000,price:5500},{diamonds:26500,price:6000},
+{diamonds:28000,price:6500},{diamonds:29500,price:7000},
+{diamonds:31000,price:7500},{diamonds:32500,price:8000},
+{diamonds:34000,price:8500},{diamonds:35500,price:9000},
+{diamonds:37000,price:9500},{diamonds:38500,price:10000},
+{diamonds:40000,price:11000},{diamonds:42000,price:12000},
+{diamonds:44000,price:13000},{diamonds:46000,price:14000},
+{diamonds:48000,price:16000},{diamonds:50000,price:18000},
+{diamonds:55000,price:20000}
+];
+
+let selected=0;
+let method="qr";
+let seconds=600;
+let timerInterval=null;
+let playerUID="";
+
+function money(n){return "₹"+n.toLocaleString("en-IN")}
+
+function renderPacks(list=packs){
+ const grid=document.getElementById("packGrid");
+ document.getElementById("count").textContent=list.length+" PACKS";
+ document.getElementById("noResults").style.display=list.length?"none":"block";
+ grid.innerHTML=list.map(p=>{
+  const i=packs.indexOf(p);
+  return `<div class="pack ${i===selected?'active':''}">
+   ${[0,8,14,22].includes(i)?'<span class="popular">FEATURED</span>':''}
+   <img src="${diamondImage}" alt="Free Fire Diamonds">
+   <div class="pack-name">${p.diamonds.toLocaleString("en-IN")} Diamonds</div>
+   <div class="pack-price">${money(p.price)}</div>
+   <div class="pack-caption">FREE FIRE DIAMOND PACK</div>
+   <button class="buy-btn" onclick="buyNow(${i})">BUY NOW →</button>
+  </div>`;
+ }).join("");
+}
+
+function buyNow(i){
+ selected=i;
+ document.getElementById("playerId").value="";
+ const p=packs[selected];
+ document.getElementById("uidPackage").textContent=
+ p.diamonds.toLocaleString("en-IN")+" Diamonds • "+money(p.price);
+ document.getElementById("uidModal").style.display="flex";
+}
+
+function continueToPayment(){
+ const id=document.getElementById("playerId").value.trim();
+ if(!/^[0-9]{5,20}$/.test(id)){
+  alert("Please enter a valid numeric Free Fire UID (5-20 digits).");
+  return;
+ }
+ playerUID=id;
+ document.getElementById("uidModal").style.display="none";
+ const p=packs[selected];
+ document.getElementById("paymentSummary").textContent=
+ p.diamonds.toLocaleString("en-IN")+" Diamonds • "+money(p.price)+" • Player ID: "+playerUID;
+ document.getElementById("payment").style.display="block";
+ choose("qr");
+ startTimer();
+ document.getElementById("payment").scrollIntoView({behavior:"smooth"});
+}
+
+function closeUID(){document.getElementById("uidModal").style.display="none"}
+
+function filterPacks(){
+ const q=document.getElementById("search").value.toLowerCase().replace(/,/g,"");
+ const list=packs.filter(p=>p.diamonds.toString().includes(q)||p.price.toString().includes(q));
+ renderPacks(list);
+}
+
+function choose(type){
+ method=type;
+ document.getElementById("qrBox").style.display=type==="qr"?"block":"none";
+ document.getElementById("upiBox").style.display=type==="upi"?"block":"none";
+ document.getElementById("qrBtn").classList.toggle("active",type==="qr");
+ document.getElementById("upiBtn").classList.toggle("active",type==="upi");
+}
+
+function startTimer(){
+ clearInterval(timerInterval);
+ seconds=600;
+ updateTimer();
+ timerInterval=setInterval(()=>{
+  if(seconds>0){seconds--;updateTimer()}
+  else{clearInterval(timerInterval);document.getElementById("timer").textContent="EXPIRED"}
+ },1000);
+}
+
+function updateTimer(){
+ document.getElementById("timer").textContent=
+ String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+ String(seconds%60).padStart(2,"0");
+}
+
+function copyUPI(){
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(upiID).then(()=>notify("UPI ID copied!")).catch(()=>notify("UPI ID: "+upiID));
+ }else{notify("UPI ID: "+upiID)}
+}
+
+function sendOrder(){
+ if(!playerUID){notify("Please enter your UID first.");return}
+ if(seconds<=0){alert("Payment session expired. Please select BUY NOW again.");return}
+ const p=packs[selected];
+ const message=`🔥 *FFCARDING STORE - FREE FIRE ORDER*
+
+🎮 *GAME:* Free Fire
+👤 *PLAYER ID:* ${playerUID}
+💎 *DIAMONDS:* ${p.diamonds.toLocaleString("en-IN")}
+💰 *PACKAGE PRICE:* ${money(p.price)}
+💳 *PAYMENT METHOD:* ${method==="qr"?"QR Code":"UPI ID / App"}
+🏦 *UPI ID:* ${upiID}
+
+Please verify my payment and process my order.`;
+ window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function notify(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;el.style.display="block";
+ setTimeout(()=>el.style.display="none",2500);
+}
+
+renderPacks();
+</script>
+</body>
+</html>
